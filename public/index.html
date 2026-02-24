@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Secure Web Application</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">🔒 SecureApp</div>
+        <div class="nav-links" id="navLinks">
+          <a href="#" onclick="navigateTo('home')" class="nav-link active">Home</a>
+          <a href="#" onclick="navigateTo('login')" class="nav-link" id="loginLink">Login</a>
+          <a href="#" onclick="navigateTo('register')" class="nav-link" id="registerLink">Register</a>
+          <a href="#" onclick="logout()" class="nav-link" id="logoutLink" style="display:none;">Logout</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+      <!-- Home Page -->
+      <div id="home" class="page active">
+        <div class="hero">
+          <h1>Welcome to Secure Web Application</h1>
+          <p class="subtitle">Enterprise-Grade Security & Threat Hardening</p>
+          
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">🔐</div>
+              <h3>Secure Authentication</h3>
+              <p>bcryptjs password hashing with industry-standard salt rounds</p>
+            </div>
+            
+            <div class="feature">
+              <div class="feature-icon">🛡️</div>
+              <h3>Input Validation</h3>
+              <p>Comprehensive XSS and SQL injection protection</p>
+            </div>
+            
+            <div class="feature">
+              <div class="feature-icon">📋</div>
+              <h3>Session Management</h3>
+              <p>Secure, HttpOnly cookies with automatic expiration</p>
+            </div>
+            
+            <div class="feature">
+              <div class="feature-icon">👤</div>
+              <h3>Access Control</h3>
+              <p>Role-based access control with authentication checks</p>
+            </div>
+          </div>
+
+          <div class="cta-buttons">
+            <button onclick="navigateTo('login')" class="btn btn-primary">Login</button>
+            <button onclick="navigateTo('register')" class="btn btn-secondary">Create Account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Login Page -->
+      <div id="login" class="page">
+        <div class="form-container">
+          <h2>Login</h2>
+          <p class="form-subtitle">Enter your credentials to access your account</p>
+          
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="loginUsername">Username</label>
+              <input
+                type="text"
+                id="loginUsername"
+                name="username"
+                placeholder="Enter your username"
+                required
+              />
+              <small class="help-text">3-20 alphanumeric characters and underscores</small>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+            
+            <p class="form-link">
+              Don't have an account?
+              <a href="#" onclick="navigateTo('register')">Register here</a>
+            </p>
+          </form>
+
+          <div id="loginMessage" class="alert" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Register Page -->
+      <div id="register" class="page">
+        <div class="form-container">
+          <h2>Create Account</h2>
+          <p class="form-subtitle">Register for a new account</p>
+          
+          <form id="registerForm" onsubmit="handleRegister(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="first_name"
+                  placeholder="First name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="last_name"
+                  placeholder="Last name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regUsername">Username</label>
+              <input
+                type="text"
+                id="regUsername"
+                name="username"
+                placeholder="Choose a username"
+                required
+              />
+              <small class="help-text">3-20 alphanumeric characters and underscores</small>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <input
+                type="email"
+                id="regEmail"
+                name="email"
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <input
+                type="password"
+                id="regPassword"
+                name="password"
+                placeholder="Create a strong password"
+                required
+              />
+              <small class="help-text">
+                ✓ At least 8 characters<br>
+                ✓ One uppercase letter (A-Z)<br>
+                ✓ One lowercase letter (a-z)<br>
+                ✓ One number (0-9)<br>
+                ✓ One special character (!@#$%^&*)
+              </small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            
+            <p class="form-link">
+              Already have an account?
+              <a href="#" onclick="navigateTo('login')">Login here</a>
+            </p>
+          </form>
+
+          <div id="registerMessage" class="alert" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Page -->
+      <div id="dashboard" class="page">
+        <div class="dashboard-container">
+          <h2>Welcome, <span id="userFullName"></span>!</h2>
+          <p class="dashboard-subtitle">You are securely logged in</p>
+
+          <div class="user-info">
+            <div class="info-card">
+              <h3>User Information</h3>
+              <div class="info-row">
+                <span class="info-label">Username:</span>
+                <span class="info-value" id="dashUsername"></span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value" id="dashEmail"></span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Member Since:</span>
+                <span class="info-value" id="dashCreatedAt"></span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Last Login:</span>
+                <span class="info-value" id="dashLastLogin"></span>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <h3>Security Features</h3>
+              <ul class="security-list">
+                <li>✓ Password protected with bcryptjs hashing</li>
+                <li>✓ Secure session with HttpOnly cookies</li>
+                <li>✓ CSRF and XSS protection enabled</li>
+                <li>✓ Input sanitization on all forms</li>
+                <li>✓ Account lockout after 5 failed attempts</li>
+                <li>✓ Audit logging of all activities</li>
+              </ul>
+            </div>
+          </div>
+
+          <button onclick="logout()" class="btn btn-danger">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2026 Secure Web Application. All rights reserved.</p>
+      <p>This is a demonstration of security best practices including authentication, authorization, input validation, and threat hardening.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
